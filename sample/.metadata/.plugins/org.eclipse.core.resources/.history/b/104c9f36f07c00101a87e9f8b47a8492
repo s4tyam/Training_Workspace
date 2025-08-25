@@ -1,0 +1,68 @@
+package com.sutherland.library.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.sutherland.library.entity.Book;
+import com.sutherland.library.exceptions.BookIdAlreadyExitException;
+import com.sutherland.library.exceptions.BookNotFoundException;
+import com.sutherland.library.repo.BookRepo;
+
+@Service
+public class BookServiceImpl implements BookService{
+	@Autowired
+	BookRepo repo;
+	
+	@Override
+	public void addBook(Book book) {
+		Optional<Book> bk = repo.findById(book.getBookId());
+		if(!bk.isEmpty())
+			throw new BookIdAlreadyExitException("Book Id Already Exit");
+		
+		repo.save(book);
+	}
+	
+	@Override
+	public ResponseEntity<List<Book>> getAllBook() {
+		return new ResponseEntity<List<Book>>(repo.findAll(), HttpStatus.OK);
+	}
+	
+	@Override
+	public ResponseEntity<String> deleteBook(int id) {
+		repo.deleteById(id);
+		return new ResponseEntity<String>("Book Deleted Successfully", HttpStatus.OK);
+	}
+	
+	@Override
+	public ResponseEntity<String> updateBook(Book book) {
+		repo.save(book);
+		return new ResponseEntity<String>("Book updated Successfully", HttpStatus.OK);
+	}
+	
+	@Override
+	public Book getBookById(int id) {
+		Book book = repo.getBookById(id);
+//		if(book.isEmpty())
+//			throw new BookNotFoundException("Book with given Id not Found");
+		
+		return book;
+	}
+
+	@Override
+	public List<Book> findByAuthor(String author) {
+		List<Book> bk = repo.findByAuthor(author);
+		return bk;
+	}
+
+	@Override
+	public List<Book> findByTitleLike(String title) {
+		List<Book> bk = repo.findByTitleLike("%"+title+"%");
+		return bk;
+	}
+	
+}

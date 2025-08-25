@@ -1,0 +1,8 @@
+package com.sutherland.library.service;
+
+import com.sutherland.library.entity.Login;
+
+public interface LoginService {
+	boolean loginValidation(String username, String password);
+	void addUser(Login user);
+}

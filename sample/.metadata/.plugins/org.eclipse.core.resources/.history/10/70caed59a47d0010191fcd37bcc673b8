@@ -1,0 +1,10 @@
+package com.sutherland.library.service;
+
+import org.springframework.http.ResponseEntity;
+
+import com.sutherland.library.entity.Login;
+
+public interface LoginService {
+	ResponseEntity<String> loginValidation(String username, String password);
+	void addUser(Login user);
+}

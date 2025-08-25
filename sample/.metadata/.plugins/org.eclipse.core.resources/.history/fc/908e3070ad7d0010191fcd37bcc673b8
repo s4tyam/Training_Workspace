@@ -1,0 +1,38 @@
+package com.sutherland.library.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.sutherland.library.entity.Login;
+import com.sutherland.library.exceptions.UserNotExitException;
+import com.sutherland.library.repo.LoginRepo;
+
+@Service
+public class LoginServiceImpl implements LoginService{
+	@Autowired
+	LoginRepo repo;
+
+	@Override
+	public ResponseEntity<String> loginValidation(String username, String password) {
+		Login user = repo.getUserDetails(username, password);
+		if(user == null) {
+			throw new UserNotExitException("User not Exits.");
+		}
+		return new ResponseEntity<String>("User exit", HttpStatus.OK);
+	}
+
+	@Override
+	public void addUser(Login user) {
+		repo.save(user);
+	}
+
+	@Override
+	public ResponseEntity<List<Login>> getAllUser() {
+		return new ResponseEntity<List<Login>>(repo.findAll(), HttpStatus.OK);
+	}
+
+}

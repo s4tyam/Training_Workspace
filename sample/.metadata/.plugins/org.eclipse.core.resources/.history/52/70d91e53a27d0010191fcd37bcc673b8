@@ -1,0 +1,9 @@
+package com.sutherland.library.exceptions;
+
+public class UserNotExitException extends Exception {
+
+	public UserNotExitException(String string) {
+		super(string);
+	}
+	
+}
